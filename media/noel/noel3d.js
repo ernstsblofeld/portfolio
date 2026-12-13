@@ -21,23 +21,10 @@
   var t = textes[lang] || textes.fr;
   var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var css =
-    ".noel-3d{position:fixed;left:14px;bottom:10px;z-index:2147482999;width:230px;height:150px;" +
-    "opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease;pointer-events:none}" +
-    ".noel-3d.is-visible{opacity:1;transform:none;pointer-events:auto}" +
-    ".noel-3d model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;" +
-    "--progress-bar-height:0px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}" +
-    ".noel-3d__close{position:absolute;top:2px;right:2px;width:22px;height:22px;padding:0;border:0;" +
-    "border-radius:50%;background:rgba(20,20,24,.55);color:#fff;font:600 14px/22px system-ui,sans-serif;" +
-    "cursor:pointer;opacity:0;transition:opacity .2s ease}" +
-    ".noel-3d:hover .noel-3d__close,.noel-3d:focus-within .noel-3d__close{opacity:1}" +
-    "@media (hover:none){.noel-3d__close{opacity:.85}}" +
-    "@media (max-width:640px){.noel-3d{width:150px;height:100px;left:4px;bottom:4px}}" +
-    "@media print{.noel-3d{display:none!important}}";
-
   function demarrer() {
-    var style = document.createElement("style");
-    style.textContent = css;
+    var style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = base + "noel3d.css?v=1";
     document.head.appendChild(style);
 
     var lecteur = document.createElement("script");
@@ -51,7 +38,7 @@
     boite.setAttribute("aria-label", t[0]);
 
     var mv = document.createElement("model-viewer");
-    mv.setAttribute("src", base + "santa3d.glb?v=1");
+    mv.setAttribute("src", base + "santa3d.gltf?v=2");
     mv.setAttribute("alt", t[0]);
     mv.setAttribute("loading", "eager");
     mv.setAttribute("interaction-prompt", "none");
