@@ -12,7 +12,7 @@ import pathlib
 import re
 
 CSS_V = "20"
-JS_V = "17"
+JS_V = "18"
 LANGS = ["fr", "en", "de", "it"]
 NAMES = {"fr": "Français", "en": "English", "de": "Deutsch", "it": "Italiano"}
 
