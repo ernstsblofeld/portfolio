@@ -80,7 +80,7 @@
       toile.width = Math.round(L * dpr);
       toile.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var voulu = Math.max(25, Math.min(110, Math.round(L * H / 14000)));
+      var voulu = Math.max(40, Math.min(190, Math.round(L * H / 8000)));
       while (flocons.length < voulu) flocons.push(nouveau(false));
       flocons.length = voulu;
     }
