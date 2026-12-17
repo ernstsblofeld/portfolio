@@ -1,6 +1,103 @@
 /* Vignette vidéo de Noël. S'affiche jusqu'au 31 décembre 2026 à minuit (heure de Genève),
    puis ne fait plus rien : aucune suppression manuelle n'est nécessaire.
    Usage : <script src="/noel/noel.js" defer></script>  (option : data-position="left") */
+/* Neige : petits flocons blancs qui tombent doucement sur toute la page, jusqu'au 31 décembre 2026
+   à minuit (heure de Genève). Désactivée si le visiteur a demandé moins d'animations. Ne gêne aucun clic. */
+(function () {
+  "use strict";
+  if (Date.now() >= Date.parse("2027-01-01T00:00:00+01:00")) return;
+  if (window.__noelNeige) return;
+  window.__noelNeige = true;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function demarrer() {
+    var toile = document.createElement("canvas");
+    toile.className = "noel-neige";
+    toile.setAttribute("aria-hidden", "true");
+    var st = toile.style;
+    st.position = "fixed";
+    st.left = "0";
+    st.top = "0";
+    st.width = "100%";
+    st.height = "100%";
+    st.pointerEvents = "none";
+    st.zIndex = "2147482990";
+    document.body.appendChild(toile);
+    var ctx = toile.getContext("2d");
+    if (!ctx) return;
+
+    /* Un flocon dessiné une fois : cœur blanc, bord doux, léger halo gris pour rester visible sur fond clair */
+    var R = 32;
+    var modele = document.createElement("canvas");
+    modele.width = modele.height = R * 2;
+    var m = modele.getContext("2d");
+    var g = m.createRadialGradient(R, R, 0, R, R, R);
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(0.45, "rgba(255,255,255,.95)");
+    g.addColorStop(0.7, "rgba(225,232,242,.45)");
+    g.addColorStop(1, "rgba(160,175,195,0)");
+    m.fillStyle = g;
+    m.beginPath();
+    m.arc(R, R, R, 0, Math.PI * 2);
+    m.fill();
+
+    var dpr = 1, L = 0, H = 0, flocons = [];
+    function nouveau(enHaut) {
+      var r = 1 + Math.pow(Math.random(), 2.2) * 3.2;          /* surtout des petits flocons */
+      return {
+        x: Math.random() * L,
+        y: enHaut ? -10 - Math.random() * 40 : Math.random() * H,
+        r: r,
+        v: 18 + r * 14 + Math.random() * 12,                    /* pixels par seconde */
+        a: 0.45 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        amp: 6 + Math.random() * 18,
+        freq: 0.25 + Math.random() * 0.5
+      };
+    }
+    function dimensionner() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      L = window.innerWidth;
+      H = window.innerHeight;
+      toile.width = Math.round(L * dpr);
+      toile.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var voulu = Math.max(25, Math.min(110, Math.round(L * H / 14000)));
+      while (flocons.length < voulu) flocons.push(nouveau(false));
+      flocons.length = voulu;
+    }
+    dimensionner();
+    window.addEventListener("resize", dimensionner);
+
+    var avant = 0, t = 0, vent = 0;
+    function image(ms) {
+      var dt = avant ? Math.min((ms - avant) / 1000, 0.05) : 0.016;
+      avant = ms;
+      t += dt;
+      vent = Math.sin(t * 0.13) * 10;
+      ctx.clearRect(0, 0, L, H);
+      for (var i = 0; i < flocons.length; i++) {
+        var f = flocons[i];
+        f.y += f.v * dt;
+        f.x += vent * dt * (f.r / 2);
+        if (f.y - f.r > H || f.x < -30 || f.x > L + 30) { flocons[i] = f = nouveau(true); }
+        var x = f.x + Math.sin(t * f.freq * Math.PI * 2 * 0.5 + f.phase) * f.amp;
+        var d = f.r * 2.4;
+        ctx.globalAlpha = f.a;
+        ctx.drawImage(modele, x - d / 2, f.y - d / 2, d, d);
+      }
+      ctx.globalAlpha = 1;
+      if (Date.now() >= Date.parse("2027-01-01T00:00:00+01:00")) { toile.remove(); return; }
+      requestAnimationFrame(image);
+    }
+    requestAnimationFrame(image);
+  }
+
+  if (document.body) demarrer();
+  else document.addEventListener("DOMContentLoaded", demarrer);
+})();
+
+/* Vignette vidéo */
 (function () {
   "use strict";
   var FIN = Date.parse("2027-01-01T00:00:00+01:00");
