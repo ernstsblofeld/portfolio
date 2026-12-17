@@ -26,16 +26,34 @@
     var ctx = toile.getContext("2d");
     if (!ctx) return;
 
-    /* Un flocon dessiné une fois : cœur blanc, bord doux, léger halo gris pour rester visible sur fond clair */
+    /* Fond de page clair ? Les flocons reçoivent alors un liseré gris-bleu pour rester visibles. */
+    function fondClair() {
+      var els = [document.body, document.documentElement];
+      for (var i = 0; i < els.length; i++) {
+        var c = getComputedStyle(els[i]).backgroundColor.match(/[\d.]+/g);
+        if (!c || (c.length > 3 && +c[3] === 0)) continue;
+        return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 > 0.6;
+      }
+      return true;
+    }
+    var clair = fondClair();
+
+    /* Un flocon dessiné une fois : cœur blanc, bord doux */
     var R = 32;
     var modele = document.createElement("canvas");
     modele.width = modele.height = R * 2;
     var m = modele.getContext("2d");
     var g = m.createRadialGradient(R, R, 0, R, R, R);
     g.addColorStop(0, "rgba(255,255,255,1)");
-    g.addColorStop(0.45, "rgba(255,255,255,.95)");
-    g.addColorStop(0.7, "rgba(225,232,242,.45)");
-    g.addColorStop(1, "rgba(160,175,195,0)");
+    if (clair) {
+      g.addColorStop(0.42, "rgba(255,255,255,1)");
+      g.addColorStop(0.55, "rgba(150,168,192,.95)");
+      g.addColorStop(1, "rgba(150,168,192,0)");
+    } else {
+      g.addColorStop(0.45, "rgba(255,255,255,.95)");
+      g.addColorStop(0.7, "rgba(225,232,242,.45)");
+      g.addColorStop(1, "rgba(160,175,195,0)");
+    }
     m.fillStyle = g;
     m.beginPath();
     m.arc(R, R, R, 0, Math.PI * 2);
