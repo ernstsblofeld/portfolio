@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les sites du groupe · Mediamax</title>
+  <!-- Page interne : pas de lien depuis le site, pas d'indexation (le worker ajoute aussi X-Robots-Tag) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/group/group.css?v=1">
+  <script src="/group/group.js?v=1" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="logo" aria-label="Mediamax, page d'accueil"><img class="logo-mark" src="/favicon.svg" alt="" width="40" height="40"><img class="logo-word" src="/images/brand/mediamax-wordmark-720.png" alt="" width="720" height="91"></a>
+    <p class="internal">Page interne</p>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Les sites du groupe</h1>
+      <p class="lede">Les quinze sites que gère Mediamax : ce que fait chacun, et sur quelle machine il tourne.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrer par hébergement" hidden>
+      <button type="button" class="chip" data-filter="tous" aria-pressed="true">Tous <span class="n"></span></button>
+      <button type="button" class="chip" data-filter="vps" aria-pressed="false">VPS Hostinger <span class="n"></span></button>
+      <button type="button" class="chip" data-filter="mini" aria-pressed="false">Mac mini Palm <span class="n"></span></button>
+      <button type="button" class="chip" data-filter="cloudflare" aria-pressed="false">Cloudflare <span class="n"></span></button>
+      <button type="button" class="chip" data-filter="hostinger" aria-pressed="false">Hostinger web <span class="n"></span></button>
+      <button type="button" class="chip" data-filter="nas" aria-pressed="false">NAS Synology <span class="n"></span></button>
+    </div>
+    <p class="status" aria-live="polite"></p>
+
+    <section class="family" aria-labelledby="f-mediamax">
+      <h2 id="f-mediamax">Mediamax</h2>
+      <ul class="sites">
+        <li class="site" data-host="cloudflare">
+          <a class="name" href="https://mediamax.ch/" target="_blank" rel="noopener"><img src="/group/icones/mediamax.ch.webp" alt="" width="32" height="32"><span class="domain">mediamax.ch</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Mediamax Productions, l’atelier d’effets visuels et de films à Genève. En quatre langues ; cette page en fait partie.</p>
+          <p class="where"><span>Cloudflare Workers</span> projet « portfolio »</p>
+        </li>
+        <li class="site" data-host="hostinger">
+          <a class="name" href="https://mediamax.video/" target="_blank" rel="noopener"><img src="/group/icones/mediamax.video.webp" alt="" width="32" height="32"><span class="domain">mediamax.video</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Copie du site mediamax.ch.</p>
+          <p class="where"><span>Hostinger</span> hébergement web Premium</p>
+        </li>
+        <li class="site" data-host="nas">
+          <a class="name" href="https://mediamax.cloud/" target="_blank" rel="noopener"><img src="/group/icones/mediamax.cloud.webp" alt="" width="32" height="32"><span class="domain">mediamax.cloud</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Accès au NAS MediaMax Cloud (redirige vers cloud.mediamax.ch). Éteint chaque nuit de 23 h à 9 h 15.</p>
+          <p class="where"><span>NAS Synology</span> via Cloudflare</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="family" aria-labelledby="f-palm">
+      <h2 id="f-palm">Palm</h2>
+      <ul class="sites">
+        <li class="site" data-host="mini">
+          <a class="name" href="https://palmstudio.si/" target="_blank" rel="noopener"><img src="/group/icones/palmstudio.si.webp" alt="" width="32" height="32"><span class="domain">palmstudio.si</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Palm Studio : images, films, son et discussion, produits en privé sur Palm.</p>
+          <p class="where"><span>Mac mini Palm</span> par le tunnel Cloudflare</p>
+        </li>
+        <li class="site" data-host="mini">
+          <a class="name" href="https://palm.mediamax.ch/" target="_blank" rel="noopener"><img src="/group/icones/palm.mediamax.ch.webp" alt="" width="32" height="32"><span class="domain">palm.mediamax.ch</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Autre adresse de Palm Studio.</p>
+          <p class="where"><span>Mac mini Palm</span> par le tunnel Cloudflare</p>
+        </li>
+        <li class="site" data-host="vps">
+          <a class="name" href="https://palmkit.ai/" target="_blank" rel="noopener"><img src="/group/icones/palmkit.ai.webp" alt="" width="32" height="32"><span class="domain">palmkit.ai</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Palm Kit : un assistant d’intelligence artificielle qui s’installe sur votre Mac et n’envoie rien ailleurs.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="family" aria-labelledby="f-aiion">
+      <h2 id="f-aiion">AIION</h2>
+      <ul class="sites">
+        <li class="site" data-host="vps">
+          <a class="name" href="https://aiion.ch/" target="_blank" rel="noopener"><img src="/group/icones/aiion.ch.webp" alt="" width="32" height="32"><span class="domain">aiion.ch</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">AIION Consulting installe dans vos locaux une intelligence artificielle privée, le PALM.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+        <li class="site" data-host="vps">
+          <a class="name" href="https://aiionlabs.com/" target="_blank" rel="noopener"><img src="/group/icones/aiionlabs.com.webp" alt="" width="32" height="32"><span class="domain">aiionlabs.com</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Même site qu’aiion.ch.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+        <li class="site" data-host="vps">
+          <a class="name" href="https://aiionlabs.si/" target="_blank" rel="noopener"><img src="/group/icones/aiionlabs.si.webp" alt="" width="32" height="32"><span class="domain">aiionlabs.si</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Même site qu’aiion.ch.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="family" aria-labelledby="f-autres">
+      <h2 id="f-autres">Autres sites</h2>
+      <ul class="sites">
+        <li class="site" data-host="vps">
+          <a class="name" href="https://what2what.ch/" target="_blank" rel="noopener"><img src="/group/icones/what2what.ch.webp" alt="" width="32" height="32"><span class="domain">what2what.ch</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Que regarder ce soir ? Les meilleurs films et séries de vos abonnements, en Suisse, en France, en Allemagne et au Royaume-Uni.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+        <li class="site" data-host="vps">
+          <a class="name" href="https://avok.ai/" target="_blank" rel="noopener"><img src="/group/icones/avok.ai.webp" alt="" width="32" height="32"><span class="domain">avok.ai</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">L’assistant juridique pour le droit suisse. Son modèle d’IA tourne sur le Mac mini Palm.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+        <li class="site" data-host="vps">
+          <a class="name" href="https://datoryx.ai/" target="_blank" rel="noopener"><img src="/group/icones/datoryx.ai.webp" alt="" width="32" height="32"><span class="domain">datoryx.ai</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Datoryx, courtage de données entre leurs propriétaires et ceux qui construisent des IA. Site en anglais.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+        <li class="site" data-host="vps">
+          <a class="name" href="https://ogb.legal/" target="_blank" rel="noopener"><img src="/group/icones/ogb.legal.webp" alt="" width="32" height="32"><span class="domain">ogb.legal</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Page « bientôt en ligne ». Contact : info@ogb.legal.</p>
+          <p class="where"><span>VPS Hostinger KVM 4</span> Düsseldorf</p>
+        </li>
+        <li class="site" data-host="cloudflare">
+          <a class="name" href="https://georgeoliver.ch/" target="_blank" rel="noopener"><img src="/group/icones/georgeoliver.ch.webp" alt="" width="32" height="32"><span class="domain">georgeoliver.ch</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">In Vino Veritas, six romans policiers de George Oliver entre les vignes de Jussy et le Léman.</p>
+          <p class="where"><span>Cloudflare</span></p>
+        </li>
+        <li class="site" data-host="hostinger">
+          <a class="name" href="https://tanya.digital/" target="_blank" rel="noopener"><img src="/group/icones/tanya.digital.webp" alt="" width="32" height="32"><span class="domain">tanya.digital</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+          <p class="what">Tanya Hottinger, créatrice virtuelle générée par IA. Site en anglais.</p>
+          <p class="where"><span>Hostinger</span> hébergement web Premium</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Liste à jour au 20 décembre 2026. L’état en direct de ces sites arrive chaque matin à 8 h dans le rapport de veille.</p>
+  </footer>
+</body>
+</html>

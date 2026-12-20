@@ -17,6 +17,12 @@ export default {
       });
     }
     const response = await env.ASSETS.fetch(request);
+    // /group is an internal page (list of the group's sites): reachable by its address, never indexed
+    if (url.pathname === "/group" || url.pathname.startsWith("/group/")) {
+      const internal = new Response(response.body, response);
+      internal.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return internal;
+    }
     const range = request.headers.get("Range");
     if (range && response.status === 200 && url.pathname.startsWith("/media/")) {
       return rangeResponse(response, range);
